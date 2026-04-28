@@ -37,7 +37,7 @@ likes?:Types.ObjectId[]
 freezedAT?:Date
 freeszeBy?:Types.ObjectId;
 
-
+removeTags?:Types.ObjectId[];
 restorAt?:Date;
 restoreBy?:Types.ObjectId;
  
@@ -58,11 +58,11 @@ availablitity:{type:String,enum:AvailablitityEnum,default:AvailablitityEnum.publ
 allowcomments:{type:String,enum:Allowcomments,default:Allowcomments.allow},
 
 tags:[{type:Schema.Types.ObjectId,ref:"User"}],
+removeTags:[{type:Schema.Types.ObjectId,ref:"User"}],
 
 likes:[{type:Schema.Types.ObjectId,ref:"User"}],
 
 createBy:{type:Schema.Types.ObjectId,ref:"User",required:true},
-
 restorAt:{type:Date},
 restoreBy:{type:Schema.Types.ObjectId,ref:"User"},
 

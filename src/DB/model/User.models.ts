@@ -1,5 +1,5 @@
 
-import { model, models, Schema ,HydratedDocument } from "mongoose";
+import { model, models, Types,Schema ,HydratedDocument } from "mongoose";
 import { generateHash } from "../../utils/secuirt/hash.secuirt";
 import { emailEvent } from "../../utils/event/Email.event";
 
@@ -21,7 +21,8 @@ export enum providerEnum{
 
 export enum RoleEnum{
     user="user",
-    admin="admin"
+    admin="admin",
+    superAdmin="superAdmin"
 }
 
 export interface IUser{
@@ -44,7 +45,7 @@ address?:string;
 gender:GenderEnum;
 role:RoleEnum;
 extra:{name:string};
-
+friends?:Types.ObjectId[];
 createdAt?:Date;
 updateAt?:Date;
 // freezeAT?:Date;
@@ -83,7 +84,8 @@ const UserSchema= new Schema<IUser>({
   },
     gender:{type:String, enum:GenderEnum,default:GenderEnum.male},
     role:{type:String,enum:RoleEnum,default:RoleEnum.user},
-  
+  friends:[{type:Schema.Types.ObjectId,ref:"User"}],
+
 },
  {timestamps:true,
 toJSON:{virtuals:true},

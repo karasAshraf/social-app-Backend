@@ -31,7 +31,7 @@ createAt?:Date;
 updatadAt?:Date;
 
 }
-const postSchema =new Schema <IComment>({
+const commentSchema =new Schema <IComment>({
 
 content:{type:String, minlength:5,maxlength:500000,required:function(){
     return !this.attachements?.length
@@ -56,7 +56,7 @@ restoreBy:{type:Schema.Types.ObjectId,ref:"User"},
     strictQuery:true
 })
 
-postSchema.pre(["findOne","findOneAndUpdate"],function(next){
+commentSchema.pre(["findOne","findOneAndUpdate"],function(next){
 const query =this.getQuery()
 if(query.paranoid===false){
 this.setQuery({...query})
@@ -66,6 +66,6 @@ this.setQuery({...query})
     next()
 })
 
-export const commentModel = models.comment || model<IComment>("post",postSchema)
+export const commentModel = models.comment || model<IComment>("comment",commentSchema)
 export type HPostDocument = HydratedDocument<IComment>;
 

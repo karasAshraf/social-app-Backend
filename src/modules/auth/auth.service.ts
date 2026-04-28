@@ -82,7 +82,7 @@ const credentails=await createLoginCredentials(user)
 return res.json({message:"Done",date:{credentails}})
 }
 
-/*******************************signupWithgmail*************************************************************************** */
+/*******************************signup*************************************************************************** */
 
     signup = async (req: Request, res: Response): Promise<Response> => {
         let { username,email, password }: IsigunupReq = req.body

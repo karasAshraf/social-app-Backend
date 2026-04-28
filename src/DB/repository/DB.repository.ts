@@ -9,23 +9,6 @@ export abstract class DataBaseRepositor<TDocument>{
 
 constructor(protected readonly model:Model<TDocument>){}
 
-// async findOne({filter,select,options}:{
-//     filter?: RootFilterQuery<TDocument>,
-//       select?: ProjectionType<TDocument> | null,
-//       options?: QueryOptions<TDocument>
-//     }):Promise <HydratedDocument<FlattenMaps<TDocument>>
-//     |HydratedDocument<TDocument>|
-//     null>
-//       {
-//  const document =this.model.findOne(filter||{}).select(select||"")
-//  if (options?.lean) {
-//        document.lean(options?.lean)
-//  }
-//  return await document.exec()
-    
-
-// }
-
 async findOne({
   filter,
   select,
@@ -142,27 +125,28 @@ async findByIdAndUpdate(
 }
 
 
+
+
+
+// تصحيح تنفيذ الدالة الداخلية
 async findOneAndUpdate(
- filter: RootFilterQuery<TDocument>,
+  filter: RootFilterQuery<TDocument>,
   update?: UpdateQuery<TDocument>,
   options?: QueryOptions<TDocument> & { paranoid?: boolean }
 ): Promise<HydratedDocument<TDocument> | null> {
-  const query = this.model.findByIdAndUpdate(filter, update, {
+  
+  // ✅ استخدم this.model.findOneAndUpdate
+  const query = this.model.findOneAndUpdate(filter, update, { 
     new: true, // يرجع النسخة بعد التعديل
     ...options,
   });
 
   if (options) {
-    query.setOptions(options); // مهمة لو عندك paranoid
+    query.setOptions(options); 
   }
 
   return query.exec();
 }
-
-
-
-
-
 
 
    async deleteMany({

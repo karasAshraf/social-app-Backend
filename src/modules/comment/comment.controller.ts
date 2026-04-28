@@ -7,9 +7,14 @@ import *as validortion from "./comment.validation"
 import { validitionMiddlware } from "../../midleware/validation.midleware";
 const router=Router({mergeParams:true})
 
+router.post(
+  "/",
+  authentcation(),
+  cloudMulterUpload({ validation: fileValidation.image }).array("attachments"),
+  validitionMiddlware(validortion.createComment),
+  commentService.createComment
+);
 
-router.post("/comment",authentcation(),validitionMiddlware(validortion.createComment),cloudMulterUpload({validation:fileValidation.image})
-.array("attachments"),commentService.createComment)
 
 
 router.post("/:commentId/reply",authentcation(),validitionMiddlware(validortion.replyoncomment),cloudMulterUpload({validation:fileValidation.image})

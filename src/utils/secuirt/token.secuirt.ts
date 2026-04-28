@@ -53,6 +53,7 @@ export const  detectsignatureLevel=async(role:RoleEnum=RoleEnum.user):Promise<si
 let signatures:signatureLevelEnum =signatureLevelEnum.Bearer
 switch (role) {
     case RoleEnum.admin:
+        case RoleEnum.superAdmin:
         signatures=signatureLevelEnum.admin
         break;
     default:
@@ -63,19 +64,22 @@ return signatures
 }
 
 export const getSingature=async(signatureLevel=signatureLevelEnum.Bearer)
-:Promise<{ accass_signature: string, refresh_signature: string }>=>{
+:Promise<{ access_signature: string, refresh_signature: string }>=>{
 
-let signatures: { accass_signature: string, refresh_signature: string } = {
-    accass_signature: "",
+let signatures: { access_signature: string, refresh_signature: string } = {
+    access_signature: "",
     refresh_signature: ""
 }
 switch (signatureLevel) {
     case signatureLevelEnum.admin:
-        signatures.accass_signature=process.env.ACCESS_ADMIN_TOKEN_SIGNTURE as string
+        signatures.access_signature=process.env.ACCESS_ADMIN_TOKEN_SIGNTURE as string
         signatures.refresh_signature=process.env.REFRESH_ADMIN_TOKEN_SIGNTURE as string
         break;
+        //  signatures.access_signature = process.env.ACCESS_ADMIN_TOKEN_SIGNTURE as string
+        //     signatures.refresh_signature = process.env.REFRESH_ADMIN_TOKEN_SIGNTURE as string
+        //     break;
     default:
-        signatures.accass_signature=process.env.ACCESS_USER_TOKEN_SIGNTURE as string,
+        signatures.access_signature=process.env.ACCESS_USER_TOKEN_SIGNTURE as string,
         signatures.refresh_signature=process.env.REFRESH_USER_TOKEN_SIGNTURE as string
         break;
 }
@@ -89,9 +93,9 @@ export const createLoginCredentials =async (user:HUserDocumet )=>{
     const signatures =await getSingature(signatureLevel)
    const jwtid=uuid()
     
-const accass_token = generateToken({
+const access_token = generateToken({
   payload: { _id: user._id },
-  secret:signatures.accass_signature,
+  secret:signatures.access_signature,
    options:{expiresIn:Number(process.env.ACCESS_TOKEN_EXPIRES_IN),jwtid}
 });
 
@@ -101,7 +105,7 @@ const refresh_token=generateToken({
     options:{expiresIn:Number(process.env.REFRESH_TOKEN_EXPIRES_IN),jwtid}
 })
 
-return {accass_token,refresh_token}
+return {access_token,refresh_token}
 
 }
 
@@ -118,7 +122,7 @@ const tokenModel = new TokenRepository(TokenModel)
 
  const decoded = await verfiyToken({
     token,
-    secret:tokenType===TokenEnum.Refresh?signature.refresh_signature:signature.accass_signature
+    secret:tokenType===TokenEnum.Refresh?signature.refresh_signature:signature.access_signature
  })
  if (!decoded?._id||!decoded?.iat) {
     throw new BadReqExpcation("invaild Payload Token")

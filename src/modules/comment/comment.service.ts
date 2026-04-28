@@ -5,8 +5,9 @@ import { UserRepository } from "../../DB/repository/user.repository"
 import { UserModel } from "../../DB/model/User.models"
 import { CommentRepository } from "../../DB/repository/comment.repository"
 import { commentModel } from "../../DB/model/comment"
-import { Types } from "mongoose"
+import mongoose, { Types, } from "mongoose"
 import { NotFountExpcation,BadReqExpcation} from "../../utils/respons/err.respons"
+import { Availablitity } from "../post/post.service"
 
 class CommentService {
 constructor(){}
@@ -14,15 +15,8 @@ private postModel= new PostRepository(postModel)
 private userModel =new UserRepository(UserModel)
 private commentModel =new CommentRepository(commentModel)
 
-// الوظيفة postAvailability(req) الهدف منها تحديد هل المستخدم الحالي مسموح له يشوف البوست أو لا.
-private postAvailability(req: Request) {
-  const userId = req.user?._id;
 
-  return [
-    { availability: 'public' },
-    { availability: 'private', createdBy: userId },
-  ];
-}
+
 
 createComment =async(req:Request,res:Response):Promise<Response>=>{
 const {postId} =req.params as unknown as {postId:Types.ObjectId}
@@ -30,7 +24,7 @@ const post =await this.postModel.findOne({
 filter:{
     _id:postId,
     allowcomments:Allowcomments.allow,
-    $or: this.postAvailability(req)
+    $or: Availablitity(req)
 }
 })
 if(!post){
@@ -52,9 +46,11 @@ throw new NotFountExpcation("file to find matching result")
                 console.log(attachements);
                 
 
-                const [comment] = (await this.postModel.create({
+                const [comment] = (await this.commentModel.create({
                         data: [
                                 {
+                                                commentId: new mongoose.Types.ObjectId(),
+
                                         ...req.body,
                                         attachements,
                                         postId,
@@ -79,7 +75,7 @@ throw new NotFountExpcation("file to find matching result")
  return res.status(201).json({message:"Done"})
 }
 
-
+/************************************************************************************ */
 
 replyonComment =async(req:Request,res:Response):Promise<Response>=>{
 const {postId,commentId}=req.params as unknown as {postId:Types.ObjectId;
@@ -96,7 +92,7 @@ options:{
                 path:"postId",
                 match:{
                         allawComments:Allowcomments.allow,
-                        $or:this.postAvailability(req)
+                        $or:Availablitity(req)
                         
                 }
         }]

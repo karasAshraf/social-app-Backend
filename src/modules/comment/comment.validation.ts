@@ -5,10 +5,13 @@ export const createComment={
 
     params:z.strictObject({postId:generalFieds.id}),
     body:z.strictObject({
-        tags:z.array(generalFieds.id).min(10).optional()
+tags: generalFieds.id.optional(),
+  content: z.string().min(1),
     })
   
 }
+
+
 
 
 

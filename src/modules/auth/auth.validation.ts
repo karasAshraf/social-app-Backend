@@ -5,7 +5,7 @@ export const login ={
 body:z.object({
 email:generalFieds.email,
 password:generalFieds.password,
-confirmPassword:generalFieds.confirmPassword
+// confirmPassword:generalFieds.confirmPassword
 
 })
 
@@ -16,11 +16,13 @@ export const signup  ={
 body:login.body.extend({
 username:generalFieds.username,
 
-}) .refine((data)=>{
-return data.confirmPassword===data.password
-},{
-    error:"password misMatch confirmPassword"
+// 
 })
+// .refine((data)=>{
+// return data.confirmPassword===data.password
+// },{
+//     error:"password misMatch confirmPassword"
+// })
 
 //.superRefine((data,ctx)=>{
 // console.log(data,ctx);

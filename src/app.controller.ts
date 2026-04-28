@@ -3,10 +3,13 @@ import { config } from "dotenv"
 config({path:resolve("./config/.env.development")})
 
 
+
 import type{Express ,Request,Response }from "express"
 import express from "express"
 // import path from "node:path"
  import { authRouter ,userRouter ,postRouter} from "./modules"
+
+//***********socketIo************** */
 
 //router modules
 
@@ -16,6 +19,8 @@ import helmet from "helmet"
 import {rateLimit}from "express-rate-limit"
 import { globalErrorHandaling } from "./utils/respons/err.respons"
 import connectDB from "./DB/connections.DB"
+import { intialiaze } from "./gatway/gatway.socketConnection"
+
 
 
 const rateLimiter=rateLimit({
@@ -32,7 +37,13 @@ const port =process.env.PORT ||5000
 
 
 const app:Express = express()
-app.use(cors(),)
+// قم بتعطيل app.use(cors(),) الحالية
+app.use(cors({
+    origin: ['http://127.0.0.1:5500', 'http://localhost:5500'], // السماح لمصدر الفرونت إند
+    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'], // تحديد الـ Headers المسموح بها (مهم للتوكن)
+    credentials: true
+}));
 app.use(express.json())
 app.use(helmet())
 app.use(rateLimiter)
@@ -60,9 +71,13 @@ return res.json({message:"In _vaild Routing app"})
 app.use(globalErrorHandaling)
  
 
-app.listen(port,()=>{
+const httpServer= app.listen(port,()=>{
     console.log(`Server is Runing ${port}`);    
 })
+intialiaze(httpServer)
+
+
+
    
 }
 

@@ -25,6 +25,7 @@ export class NotFountExpcation extends ExpcationError{
     constructor(message:string,cause?:unknown)
 {super(message,404,cause)}
 }
+
 export class confictExpcaption extends ExpcationError{
     constructor(message:string,cause?:unknown)
 {super(message,409,cause)}

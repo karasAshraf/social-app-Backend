@@ -2,6 +2,7 @@ import { NextFunction, Request, Response } from "express";
 import {  ZodError, ZodType } from "zod";
 import { BadReqExpcation } from "../utils/respons/err.respons";
 import {z} from "zod"
+import { authentcation } from "./authentication.Middleware";
 type ReqType = keyof Request;
 type SchemaType = Partial<Record<ReqType, ZodType>>;
 
@@ -50,5 +51,10 @@ password:z.string()
     ),
  otp: z.string().regex(/^\d{6}$/),
   confirmPassword: z.string(),
-id:z.string()
+  id:z.string(),
+
+
+
+
+
 }

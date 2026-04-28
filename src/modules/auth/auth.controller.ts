@@ -13,6 +13,9 @@ router.post("/login/gmail",validitionMiddlware(validtors.signupWithgmail),authSe
 
 router.post("/login",validitionMiddlware(validtors.login),authService.login)
 router.patch("/send-reset-password",validitionMiddlware(validtors.forgetPassword),authService.sendForgotCode);
+
 router.patch("/verify-Forgotpassword",validitionMiddlware(validtors.verfyforgotPassword),authService.verifyforgotPassword);
 router.patch("/reset-forgotPasseord",validitionMiddlware(validtors.resetFrogotPassword),authService.resetFrogotPassword);
+
+
 export default router
